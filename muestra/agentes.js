@@ -76,8 +76,9 @@ function syncApps() {
   }
 }
 const connected = () => APPS.map((_, a) => a).filter(a => !buttonOf(a).hidden)
-/* With only one there is nothing to choose from: when collapsed, hovering shows nothing else */
-const alone = () => !!devices && connected().length <= 1
+/* With only one there is nothing to choose from: when collapsed, hovering shows nothing else. A plugin with its own
+   pages (paginas.js) is one more. */
+const alone = () => !!devices && connected().length + homesOn().length <= 1
 
 /* Which one the card opens with: the one waiting for you; otherwise, the last one you looked at and, just after
    opening, the one with the most recent conversation */
@@ -100,25 +101,3 @@ function dress(node, a) {
 /* ---------- Su dibujo ---------- */
 
 const iconOf = a => { const app = APPS[a]; return app.own ? icon(app.id) : emblem(app) }
-
-/* El que trae un plugin. Hay que pedírselo al núcleo, así que llega un momento después; si no trae
-   ninguno, sale su inicial. */
-function emblem({ id, name, icon: file, print }) {
-  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  s.setAttribute('viewBox', '0 0 24 24')
-  const draw = picture => {
-    if (picture) {
-      s.classList.add('glyph')
-      s.classList.toggle('own', !picture.inked)
-      return s.style.setProperty('--icon', `url(${picture.url})`)
-    }
-    const ring = document.createElementNS(s.namespaceURI, 'circle'), letter = document.createElementNS(s.namespaceURI, 'text')
-    for (const [k, v] of Object.entries({ cx: 12, cy: 12, r: 9.6 })) ring.setAttribute(k, v)
-    for (const [k, v] of Object.entries({ x: 12, y: 16.6, 'text-anchor': 'middle' })) letter.setAttribute(k, v)
-    letter.textContent = name[0].toUpperCase()
-    s.append(ring, letter)
-  }
-  if (file) pictureOf(id, file, print).then(draw)
-  else draw()
-  return s
-}

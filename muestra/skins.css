@@ -6,7 +6,7 @@
    Los estados mandan siempre sobre la apariencia: un uso muy alto, un error o un mensaje que no ha
    llegado se tienen que ver igual en todas. Por eso algunas reglas van con `:where`, que no pesa. */
 
-.skinned>:is(.tabs,.lower,.air,.tip),.skinned>.core>*,.detail.skinned{
+.skinned>:is(.tabs,.lower,.air,.tip,.loud),.skinned>.core>*,.detail.skinned,.canvas.skinned{
   --ink:var(--surface);--raise:var(--raised);--key:var(--button);--line:var(--rule);
   --text:var(--primary);--soft:var(--secondary);--dim:var(--quiet);--bright:var(--title);--faint:color-mix(in srgb,var(--quiet) 60%,transparent);
   --coral:var(--brand);--on-coral:var(--brand-text);--yes:var(--allow);--yes-text:var(--allow-text);
@@ -86,7 +86,9 @@
 .skinned .rail :is(#settings,#usage).on{background:var(--raised)}
 .skinned .rail .apps>.on::before{background:color-mix(in srgb,var(--coral) 18%,var(--surface))}
 .skinned .track-ring{stroke:var(--button)}
-.skinned :is(#context-menu,.tip){background:var(--panel);border-color:var(--edge)}
+.skinned :is(#context-menu,.tip,.loud){background:var(--panel);border-color:var(--edge)}
+/* Cuelga sobre la respuesta: translúcida, se leería el texto de detrás */
+.skinned #loud{background:rgb(from var(--panel) r g b / 1)}
 .skinned #context-menu button:is(:hover,:focus-visible){background:var(--raised)}
 .skinned .lower{border-radius:min(var(--corner),22px);background:var(--bar);box-shadow:inset 0 0 0 1px var(--edge),0 10px 24px -8px #0009}
 .skinned .lower>button,.skinned .chat{border-radius:var(--control)}
@@ -129,6 +131,17 @@
 .detail.skinned .legend i{border-radius:var(--dot-corner)}
 .detail.skinned .curve{border-radius:var(--curve-corner);background:var(--curve)}
 .detail.skinned .curve .area{opacity:.18}
+
+/* ---------- El lienzo ---------- */
+/* Está sobre cualquier cosa y se lee de cerca: aunque la tarjeta sea translúcida, él no */
+.canvas.skinned{border-radius:min(var(--corner),22px);background:rgb(from var(--panel) r g b / 1)}
+.canvas.skinned::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
+.canvas.skinned h1{font-family:var(--display);font-weight:var(--title-weight);letter-spacing:var(--title-spacing)}
+.canvas.skinned #paper{font-family:var(--reading-font);color:var(--reading)}
+.canvas.skinned .b[data-is^=h]{font-family:var(--display)}
+.canvas.skinned .b[data-is=code]:first-child,.canvas.skinned .b:not([data-is=code])+[data-is=code]{border-radius:var(--code-corner) var(--code-corner) 0 0}
+.canvas.skinned .b[data-is=code]:is(:last-child,:has(+:not([data-is=code]))){border-bottom-left-radius:var(--code-corner);border-bottom-right-radius:var(--code-corner)}
+.canvas.skinned :is(#bar,.keys,.pop) button{border-radius:min(var(--control),12px)}
 
 /* ---------- Con un plugin pintando detrás ---------- */
 /* Solo mientras él dice que se ve (fondo.js). Del color de cada pieza queda un velo, y los bordes y los dibujos son

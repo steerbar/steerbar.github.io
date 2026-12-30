@@ -27,6 +27,7 @@
 - [An agent](https://steer.bar/en/agent.md): Give yours an icon on the bar, with its plan, its messages and its permission requests.
 - [Something that listens](https://steer.bar/en/listen.md): Find out what the others are doing: write it down, send a notification or turn on a light.
 - [A backdrop](https://steer.bar/en/backdrop.md): Paint whatever you like behind the card: glass, a video or a scene.
+- [Pages](https://steer.bar/en/pages.md): Notes, recipes, a script: you save them and Steerbar brings the editor.
 - [Before you share it](https://steer.bar/en/share.md): What to check so that it doesn’t bother anyone.
 - [Without the kit](https://steer.bar/en/protocol.md): What Steerbar and your program say to each other, so you can use any language.
 - [Make a theme](https://steer.bar/en/make-a-theme.md): Colors, fonts, sizes and backgrounds. It’s a list of values, not code.

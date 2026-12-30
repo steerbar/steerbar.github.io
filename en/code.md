@@ -18,7 +18,7 @@ node plugins/montar.mjs              builds them and leaves them in plugins/list
 node plugins/montar.mjs --instalar   and also puts them in the Steerbar on this computer
 ```
 
-**Add**, in **Settings › Plugins**, downloads the ones in the published release and checks the file byte by byte. When you publish new ones, change `PACK`, `SIZE` and `SHA256` in `app/nucleo/src/addons/store.rs` to match.
+**Add plugin** and **Check for updates** in **Settings › Plugins** use Steerbar’s signed catalog. Each entry specifies the plugin version, required API and download hash. For updates, keep the same `id`, increase the three-part version in `steerbar.json` and store user data outside the program folder in `data`. Third-party plugins can still be installed manually.
 
 The tests: `cargo test` in this folder.
 
@@ -26,7 +26,9 @@ The tests: `cargo test` in this folder.
 
 Dictation uses [TinyASR](https://github.com/dkaraush/tinyasr), by Telegram (GPL 3.0 license), with Silero VAD (MIT). The large model is Parakeet TDT 0.6B v3, by NVIDIA (CC BY 4.0), and runs on the sherpa-onnx engine (Apache 2.0) with ONNX Runtime (MIT).
 
-The voice that reads to you is [Pokka Mini](https://github.com/bgub/pokka), by Ben Gubler (Apache 2.0). Its voices come from recordings by CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN and Czech Speech Combined (CC BY 4.0), OpenTTS Ukrainian (Apache 2.0) and Kyutai, Voice-Zero and Mana-TTS (CC0). It tells which language a text is in from sentences by [Tatoeba](https://tatoeba.org) contributors (CC BY 2.0). The short titles come from [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), by Paul Richez (MIT).
+The voice that reads to you is [Pokka Mini](https://github.com/bgub/pokka), by Ben Gubler (Apache 2.0), and includes Mimi, by Kyutai (CC BY 4.0). Its voices come from recordings by CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN and Czech Speech Combined (CC BY 4.0), OpenTTS Ukrainian (Apache 2.0) and Kyutai, Voice-Zero and Mana-TTS (CC0). It tells which language a text is in from sentences by [Tatoeba](https://tatoeba.org) contributors (CC BY 2.0). The short titles come from [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), by Paul Richez (MIT).
+
+The full list, with every license, is in [the app’s notices](https://github.com/steerbar/steerbar/blob/main/app/THIRD-PARTY-NOTICES.txt) and [the plugins’ notices](https://github.com/steerbar/steerbar/blob/main/plugins/THIRD-PARTY-NOTICES.txt).
 
 Claude belongs to Anthropic, and ChatGPT and Codex belong to OpenAI. Steerbar doesn’t belong to either company and isn’t affiliated with them.
 

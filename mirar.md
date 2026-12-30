@@ -10,13 +10,17 @@ Qué hace el agente ahora y cuánto lleva, el plan con sus puntos, el título de
 
 Agrandan la tarjeta un rato. Con el ratón encima puedes leerlos sin que se recojan. El botón de la foto recupera las capturas, también después de cerrar y abrir Steerbar.
 
+## Una captura en grande
+
+Púlsala y se abre al lado de la tarjeta, en una ventana suya, sin quitarte el foco. Acércala con la rueda del ratón o con doble clic, y pasa a las demás con las flechas de los lados. La ventana se mueve por la barra de arriba y se estira por los bordes.
+
 ## Cuando termina
 
 El resultado se abre en un panel, con lo último que ha hecho el agente, y se queda hasta que lo cierras. Puedes copiarlo o abrir la conversación en su aplicación o en su terminal. Si es largo, sigue leyendo con la rueda del ratón o pulsa **Ver entera**. Para contestar, usa el cuadro de escribir; si la tarjeta está recogida o el resultado es de otra conversación, pulsa antes el título del resultado. Si acaban varias, arriba pone cuántas más hay: púlsalo para pasar a la siguiente. Los errores salen igual, en rojo. Si tienes un borrador o un permiso pendiente, el resultado espera.
 
 ## Leer en voz alta
 
-Con **Ajustes › Voz › Leer en voz alta** encendido oyes lo que el agente va contando mientras trabaja y, al terminar, su respuesta, sin el código que lleven dentro. La primera vez hay que descargar la voz: unos 160 MB, de Hugging Face. Habla 13 idiomas, y si un texto está en otro del que has elegido, lo lee una voz de ese idioma. Solo se oye la conversación que ves en la tarjeta y, mientras habla, la cara mueve la boca. Para callarla está el botón que sale en la barra: no cuenta nada más hasta la respuesta. Al cerrar la respuesta también se calla, y con su altavoz la oyes otra vez.
+Con **Ajustes › Voz › Leer en voz alta** encendido oyes lo que el agente va contando mientras trabaja y, al terminar, su respuesta, sin el código que lleven dentro. La primera vez hay que descargar la voz: unos 160 MB, de Hugging Face. Habla 13 idiomas, y si un texto está en otro del que has elegido, lo lee una voz de ese idioma. Solo se oye la conversación que ves en la tarjeta y, mientras habla, la cara mueve la boca. Para callarla está el botón que sale en la barra: no cuenta nada más hasta la respuesta. Al cerrar la respuesta también se calla, y con su altavoz la oyes otra vez. Deja el ratón un momento encima de cualquiera de esos dos botones y sale el volumen.
 
 ## Los iconos de la barra
 

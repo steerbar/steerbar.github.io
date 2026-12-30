@@ -45,6 +45,10 @@ function applyLanguage(choice) {
   for (const e of document.querySelectorAll('[data-text]')) e.textContent = tr(e.dataset.text)
 }
 
+/* El nombre o la descripción de un plugin o de una apariencia, en el idioma de la tarjeta si quien lo ha hecho los ha
+   traducido. En la barra, un agente se llama siempre igual. */
+const textOf = (x, what) => (x.translations?.[locale] ?? x.translations?.[locale.split('-')[0]])?.[what] || x[what]
+
 // La muestra y el núcleo sin ventana se usan también en la web y en las pruebas en español.
 applyLanguage('es')
 

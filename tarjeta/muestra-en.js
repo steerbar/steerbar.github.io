@@ -22,6 +22,7 @@ if (location.search === '?en') {
     'El salto ya sube **un 20 % más** y las pruebas pasan.\n\nHe tocado dos archivos:\n\n- `jugador.js`: la fuerza del salto pasa de 9 a 10,8.\n- `camara.js`: la cámara espera 80 ms antes de seguirte, para que se note el impulso.\n\n```js\nconst SALTO = 10.8\nconst ESPERA = 80\n```\n\nSi te parece demasiado, baja `SALTO` a 10. No he cambiado la gravedad, porque también la usan las cajas.':
       'The jump now goes **20% higher** and the tests pass.\n\nI changed two files:\n\n- `player.js`: the jump force goes from 9 to 10.8.\n- `camera.js`: the camera waits 80 ms before it follows you, so you can feel the push.\n\n```js\nconst JUMP = 10.8\nconst DELAY = 80\n```\n\nIf it’s too much, lower `JUMP` to 10. I haven’t changed gravity, because the boxes use it too.',
     // Lo que preguntan
+    '¿Qué incluyo en el resumen?': 'What should I include in the summary?', 'Resumen': 'Summary', 'Toda la semana': 'The whole week', 'Solo lo pendiente': 'Only pending tasks',
     '¿Qué salto prefieres?': 'Which jump do you prefer?', 'Salto': 'Jump', 'Más alto': 'Higher', 'Sube un 20 % y tarda lo mismo en caer': 'Goes up 20% and takes just as long to land', 'Más largo': 'Longer', 'La misma altura, pero llegas más lejos': 'The same height, but you go farther',
     // El plugin de otra persona
     'Lámpara': 'Lamp', 'Enciende la luz de tu mesa cuando un agente te necesita.': 'Turns on your desk lamp when an agent needs you.', 'node lampara.mjs': 'node lamp.mjs',

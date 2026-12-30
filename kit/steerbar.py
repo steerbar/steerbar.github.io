@@ -36,7 +36,7 @@ class Steerbar:
         # Por la salida normal se habla con la app. Lo que apuntes con print va a registro.txt
         self._out, sys.stdout = sys.stdout.buffer, sys.stderr
         self._lock = threading.RLock()
-        self._told, self._asked, self._ears, self._count = {}, {}, {}, 0
+        self._told, self._asked, self._ears, self._count, self._listed = {}, {}, {}, 0, None
         self._todo, self._frames = queue.Queue(), queue.Queue()
         # Lo que hacen los demás agentes, si tu plugin escucha: id → todo lo que se sabe de ella
         self.sessions = {}
@@ -125,6 +125,22 @@ class Steerbar:
         """Lo gastado de tu cuenta: [{'kind': 'five_hour' o 'seven_day', 'percentUsed': 40, 'resetsAt': '2027-01-01T10:00:00Z'}]"""
         self._tell({'type': 'usage', 'limits': limits})
 
+    # ---------- Si tienes páginas ----------
+
+    def pages(self, pages, new='', folder=''):
+        """Las páginas que tienes, para la lista de la tarjeta y en ese orden. Al pulsar una se abre en una ventana
+        aparte, y lo que haya que hacer con ella te llega a 'page'. Repetir lo mismo no cuesta nada.
+
+        De cada una: id, title, note (sus primeras palabras), at (cuándo se cambió, en milisegundos) y version (algo
+        que cambie cuando cambie su texto). `new` es lo que pone en el botón de empezar otra: sin él, no lo hay.
+        `folder` es donde están, si son archivos.
+        """
+        news = json.dumps({'type': 'pages', 'new': new, 'folder': folder, 'pages': pages})
+        with self._lock:
+            if news != self._listed:
+                self._listed = news
+                self._tell(json.loads(news))
+
     # ---------- Lo que pasa ----------
 
     def on(self, what):
@@ -143,6 +159,12 @@ class Steerbar:
         Si tu plugin pinta detrás de ella: 'backdrop' (dónde está), con hwnd, pid, skin, captured y pieces.
         Coloca lo tuyo, haz que salga en las capturas solo si captured es True, y devuelve True si ya se ve.
         Sin piezas, quítalo todo. Se le llama siempre desde el mismo hilo.
+
+        Si tienes páginas: 'page' (lo que se te pide de una, con do y page). Devuelve la respuesta:
+            open y save (text, version) → {'page': {id, title, text, version, at}}. Sin page, save es una nueva.
+            attach (mime, data) → {'src': …}, cómo se nombra esa imagen en el texto. picture (src) → {'mime', 'data'}.
+            close y delete → nada. En data, los bytes van en base64; los tuyos, como quieras.
+        Si algo sale mal, lanza una excepción: la persona lee su mensaje.
         """
         def add(ear):
             self._ears.setdefault(what, []).append(ear)
@@ -243,10 +265,25 @@ class Steerbar:
             result('refused', str(e))
         timer.cancel()
 
+    def _turn(self, news):
+        ask = news.pop('ask')
+        try:
+            if not self._ears.get('page'):
+                raise RuntimeError('este plugin no tiene páginas')
+            made = self._ears['page'][0](news) or {}
+            if isinstance(made.get('data'), (bytes, bytearray)):
+                made = {**made, 'data': base64.b64encode(made['data']).decode()}
+        except Exception as e:
+            traceback.print_exc()
+            made = {'error': str(e)}
+        self._tell({'type': 'page', 'ask': ask, **made})
+
     def _hear(self, news):
         kind = news['type']
         if kind in ('message', 'new'):
             self._deliver(news)
+        elif kind == 'page':
+            self._turn(news)
         elif kind == 'language':
             self._emit('language', news['language'])
         elif kind == 'now':

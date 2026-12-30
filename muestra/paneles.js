@@ -193,13 +193,14 @@ const panels = {
     title: () => tr('shots.count', { count: shown(app)?.images.length ?? 0 }),
     data: () => [shown(app)?.id, shown(app)?.images],
     draw() {
-      const list = shown(app)?.images ?? []
+      const { id: session, images: list = [] } = shown(app) ?? {}
       if (!list.length) return [el('div', 'muted', tr('shots.empty'))]
       const grid = el('div', 'shots')
       for (const i of [...list].reverse()) {
         const img = el('img')
         img.alt = img.title = tr('shots.at', { time: new Date(i.at).toLocaleTimeString(locale) })
-        img.onclick = () => { for (const x of grid.children) x.classList.toggle('big', x === img && !img.classList.contains('big')) }
+        // Si la otra ventana no se puede abrir, se agranda aquí
+        img.onclick = async () => { if (img.classList.contains('big') || !await openShot(session, i.id)) for (const x of grid.children) x.classList.toggle('big', x === img && !img.classList.contains('big')) }
         // If it's no longer anywhere, it doesn't leave a broken gap
         urlOf(i.id).then(url => { if (url) img.src = url; else { img.remove(); if (!grid.childElementCount) grid.replaceWith(el('div', 'muted', tr('shots.empty'))) } })
         grid.append(img)
@@ -374,6 +375,7 @@ function renderPanel() {
   if (panel) dress(detail, panel === 'result' ? appOfId(result.session) : owner >= 0 ? owner : app)
   Move.toggle(detail, !!panel, stage.classList.contains('arriba'))
   for (const name of ['agents', 'usage', 'shots', 'final', 'settings']) $(name).classList.toggle('on', panel === name)
+  drawHomes()
   drawSections()
   if (!panel) return
   const p = panels[panel]

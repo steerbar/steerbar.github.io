@@ -30,7 +30,7 @@ const askRead = wish => wishRead(wish).then(r => { if (!r.ok) { aloud.error = r.
 async function sound(id, text) {
   Object.assign(aloud, { reading: id, asked: id, about: id, error: '' })
   refresh()
-  const r = await wishRead('read', { id, text, voice: readerVoice().id, tuned: preferences.tuned })
+  const r = await wishRead('read', { id, text, voice: readerVoice().id, tuned: preferences.tuned, volume: preferences.volume })
   if (r.ok || aloud.reading !== id) return
   upNext = []
   Object.assign(aloud, { reading: null, asked: '', error: r.reason })
@@ -176,6 +176,7 @@ function drawReading() {
   b.title = b.ariaLabel = tr(on ? 'read.stop' : 'read.title')
   // Con otra cosa delante, se calla desde la barra
   $('hush').hidden = !aloud.reading || on || aloud.reading === TRYOUT
+  if (loudBy && !loudHeld && !loudBy.getClientRects().length) showLoud(null)
 }
 $('speak').onclick = () => {
   const s = openAnswer()
@@ -184,6 +185,80 @@ $('speak').onclick = () => {
   else recite(idOf(s), resultText(s))
 }
 $('hush').onclick = shush
+
+/* ---------- El volumen ----------
+   Con el ratón un momento encima del altavoz, o del botón de callar, sale su barra. Está también en los
+   ajustes. El de Windows no se toca. */
+
+const LOUD_IN = 300, LOUD_OUT = 250  // ms: lo que tarda en salir y lo que espera a que llegues hasta ella
+const loud = $('loud')
+let loudBy = null, loudTimer = 0, loudHeld = false, telling = false
+
+function paintVolume(box) {
+  const range = box.querySelector('input'), level = Math.round(preferences.volume * 100)
+  range.value = level
+  range.style.setProperty('--level', level + '%')
+  box.querySelector('output').textContent = new Intl.NumberFormat(locale, { style: 'percent' }).format(preferences.volume)
+}
+/* Al arrastrar, solo sale lo último: las órdenes van de una en una */
+function tellVolume() {
+  if (telling || !aloud.reading) return
+  telling = true
+  readWishes.then(() => { telling = false; wishRead('volume', { volume: preferences.volume }) })
+}
+function volumeBar(box, done) {
+  const range = box.querySelector('input')
+  Object.assign(range, { min: 0, max: 100, step: 5 })
+  range.oninput = () => { preferences.volume = range.value / 100; paintVolume(box); tellVolume() }
+  range.onchange = () => { saveView(); done?.() }
+  paintVolume(box)
+}
+volumeBar(loud)
+
+function showLoud(by) {
+  clearTimeout(loudTimer)
+  loudBy = by
+  loud.hidden = !by
+  if (by) {
+    document.dispatchEvent(new Event('loud'))    // la pista se quita: iría en el mismo sitio
+    paintVolume(loud)
+    // En la respuesta cuelga del botón, de pie: a su lado está el título
+    const below = by === $('speak')
+    loud.classList.toggle('upright', below)
+    const r = by.getBoundingClientRect(), w = loud.offsetWidth, h = loud.offsetHeight
+    const x = below ? r.left + (r.width - w) / 2 : stage.classList.contains('izquierda') ? r.right + 6 : r.left - 6 - w
+    const y = !below ? r.top + (r.height - h) / 2 : r.bottom + 4 + h > innerHeight - 6 ? r.top - 4 - h : r.bottom + 4
+    loud.style.left = Math.round(clamp(x, 6, innerWidth - 6 - w)) + 'px'
+    loud.style.top = Math.round(y) + 'px'
+  }
+  shape()
+}
+function closeLoudSoon() {
+  clearTimeout(loudTimer)
+  loudTimer = setTimeout(() => { if (loudBy && !loudHeld) showLoud(null) }, LOUD_OUT)
+}
+for (const b of [$('speak'), $('hush')]) {
+  b.addEventListener('pointerenter', () => { clearTimeout(loudTimer); if (loudBy !== b) loudTimer = setTimeout(showLoud, LOUD_IN, b) })
+  b.addEventListener('pointerleave', closeLoudSoon)
+}
+loud.addEventListener('pointerenter', () => clearTimeout(loudTimer))
+loud.addEventListener('pointerleave', closeLoudSoon)
+loud.addEventListener('pointerdown', () => { loudHeld = true })
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => {
+  if (!loudHeld) return
+  loudHeld = false
+  if (!loud.matches(':hover') || !loudBy?.getClientRects().length) closeLoudSoon()
+})
+document.addEventListener('mouse', e => { if (!e.detail) closeLoudSoon() })
+
+/* En los ajustes, al soltarla se oye cómo queda */
+function volumeRow() {
+  const row = el('label', 'volume'), range = el('input')
+  range.type = 'range'
+  row.append(el('b', '', tr('read.volume')), el('output'), range)
+  volumeBar(row, () => { if (!aloud.reading) trySample() })
+  return row
+}
 
 /* ---------- En los ajustes ---------- */
 
@@ -224,6 +299,7 @@ function readerRows() {
     const on = aloud.reading === TRYOUT, flip = key => () => { preferences[key] = !preferences[key]; saveView() }
     rows.push(
       item(tr('read.voice'), readerName(readerVoice()), false, () => openSettings('voice', 'read', 'reader')),
+      volumeRow(),
       option('tuned', tr('read.core'), tr('read.coreNote'), preferences.tuned, () => choose({ tuned: !preferences.tuned })),
       option('steps', tr('read.steps'), tr('read.stepsNote'), preferences.steps, flip('steps')),
       option('aloud', tr('read.auto'), tr('read.autoNote'), preferences.aloud, flip('aloud')),

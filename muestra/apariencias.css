@@ -40,11 +40,6 @@
   .rail .apps>.on:hover::before{background:color-mix(in srgb,var(--coral) 28%,#151515)}
 }
 
-/* El icono que trae un plugin. Si está dibujado con `currentColor` se pinta del color que toque,
-   como los de siempre; si no, sale con los suyos. */
-.glyph{background:currentColor;mask:var(--icon) center/contain no-repeat}
-.glyph.own{background:var(--icon) center/contain no-repeat;mask:none}
-
 /* Session sizes and preferences. */
 #approvals{display:flex;align-items:center;justify-content:center;gap:3px;flex:none;width:46px;height:36px;border-radius:14px 14px 0 0;background:#302819;color:var(--high);font-size:13px;font-weight:600}
 #approvals svg{width:16px;height:16px}

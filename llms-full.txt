@@ -33,13 +33,17 @@ Qué hace el agente ahora y cuánto lleva, el plan con sus puntos, el título de
 
 Agrandan la tarjeta un rato. Con el ratón encima puedes leerlos sin que se recojan. El botón de la foto recupera las capturas, también después de cerrar y abrir Steerbar.
 
+## Una captura en grande
+
+Púlsala y se abre al lado de la tarjeta, en una ventana suya, sin quitarte el foco. Acércala con la rueda del ratón o con doble clic, y pasa a las demás con las flechas de los lados. La ventana se mueve por la barra de arriba y se estira por los bordes.
+
 ## Cuando termina
 
 El resultado se abre en un panel, con lo último que ha hecho el agente, y se queda hasta que lo cierras. Puedes copiarlo o abrir la conversación en su aplicación o en su terminal. Si es largo, sigue leyendo con la rueda del ratón o pulsa **Ver entera**. Para contestar, usa el cuadro de escribir; si la tarjeta está recogida o el resultado es de otra conversación, pulsa antes el título del resultado. Si acaban varias, arriba pone cuántas más hay: púlsalo para pasar a la siguiente. Los errores salen igual, en rojo. Si tienes un borrador o un permiso pendiente, el resultado espera.
 
 ## Leer en voz alta
 
-Con **Ajustes › Voz › Leer en voz alta** encendido oyes lo que el agente va contando mientras trabaja y, al terminar, su respuesta, sin el código que lleven dentro. La primera vez hay que descargar la voz: unos 160 MB, de Hugging Face. Habla 13 idiomas, y si un texto está en otro del que has elegido, lo lee una voz de ese idioma. Solo se oye la conversación que ves en la tarjeta y, mientras habla, la cara mueve la boca. Para callarla está el botón que sale en la barra: no cuenta nada más hasta la respuesta. Al cerrar la respuesta también se calla, y con su altavoz la oyes otra vez.
+Con **Ajustes › Voz › Leer en voz alta** encendido oyes lo que el agente va contando mientras trabaja y, al terminar, su respuesta, sin el código que lleven dentro. La primera vez hay que descargar la voz: unos 160 MB, de Hugging Face. Habla 13 idiomas, y si un texto está en otro del que has elegido, lo lee una voz de ese idioma. Solo se oye la conversación que ves en la tarjeta y, mientras habla, la cara mueve la boca. Para callarla está el botón que sale en la barra: no cuenta nada más hasta la respuesta. Al cerrar la respuesta también se calla, y con su altavoz la oyes otra vez. Deja el ratón un momento encima de cualquiera de esos dos botones y sale el volumen.
 
 ## Los iconos de la barra
 
@@ -120,7 +124,7 @@ Todo lo que se puede cambiar está en un solo sitio. Se abre con el botón de lo
 - **Agentes:** enciende los que quieras seguir. Al apagar uno, Steerbar deja de leer sus conversaciones, quita lo que le puso y esconde su icono. Pulsa su nombre para ver qué puedes hacer con él desde aquí, porque no todos dejan lo mismo: ver lo que hace, escribirle, empezar conversaciones, contestar sus permisos y ver su plan. Lo que es opcional tiene su interruptor.
 - **Plugins:** se añaden, se encienden, se apagan y se quitan.
 - **Aspecto:** la apariencia, los títulos cortos de las pestañas y el tamaño.
-- **Voz:** dictar y leer en voz alta, cada cosa con su interruptor. Al apagar una, su botón desaparece, y la tecla de dictar queda libre. Pulsa en su nombre para ver lo suyo: de dictar, el idioma, que también sale con el clic derecho en el micrófono; de leer, qué voz es, si lee lo que va contando (**Leer mientras trabaja**), si lee la respuesta (**Leer al terminar**) y si lleva el **Efecto Núcleo**, que le pone voz de máquina que casi canta.
+- **Voz:** dictar y leer en voz alta, cada cosa con su interruptor. Al apagar una, su botón desaparece, y la tecla de dictar queda libre. Pulsa en su nombre para ver lo suyo: de dictar, el idioma, que también sale con el clic derecho en el micrófono; de leer, qué voz es, a qué volumen, si lee lo que va contando (**Leer mientras trabaja**), si lee la respuesta (**Leer al terminar**) y si lleva el **Efecto Núcleo**, que le pone voz de máquina que casi canta. El efecto viene desactivado.
 - **General:** el idioma, tus capturas, moverla con Mayús + botón derecho, las versiones nuevas y los primeros pasos.
 
 ---
@@ -203,7 +207,7 @@ Lo que todavía no hace, y con qué hay que tener cuidado.
 - La tarjeta y el menú junto al reloj están en español e inglés. Cambiar el idioma de Steerbar conserva los mensajes, las órdenes y los nombres tal como llegan; la descripción de un plugin sale en tu idioma solo si quien lo hizo la ha traducido. Las ventanas de Claude y de ChatGPT se han probado en español y en inglés.
 - De Claude no ve Cowork. De los proyectos y la nube, solo lo que haya abierto en su ventana.
 - Del chat normal de ChatGPT no ve las imágenes, y sus tokens son una estimación.
-- A Hermes y a Pi todavía no se les escribe desde aquí.
+- El plugin de Hermes 1.1 necesita el servicio local del perfil y el Python que instala Hermes. Con el servicio cerrado puedes seguir leyendo. Los permisos permanentes, las operaciones por lotes y los avisos que no se pueden enseñar enteros se resuelven en Hermes.
 - El plan sale cuando el agente hace uno. Si no lo hay, en su lugar salen las últimas acciones.
 - La voz que te lee no sabe chino ni japonés, y puede decir raro un nombre, unas siglas o una palabra suelta en otro idioma.
 - Algunos juegos con antitrampas (Vanguard, EasyAntiCheat…) pueden sospechar de cualquier ventana puesta encima. Con esos, cierra Steerbar antes de jugar.
@@ -226,18 +230,32 @@ En **Ajustes › Plugins** se ven los que tienes. Para poner uno de los de Steer
 - **Un plugin no aprueba permisos ni manda mensajes** a Claude ni a ChatGPT. Si trae un agente, tú le escribes y le contestas a él desde la tarjeta, si él lo admite. Si escucha a los demás, se dice claramente antes de encenderlo.
 - **Las apariencias** se eligen en **Ajustes › Aspecto**. Solo cambian colores, letra, tamaños y fondos: no ejecutan nada.
 
-Hay cuatro hechos por Steerbar. **Añadir** los descarga de GitHub, y Steerbar solo los acepta si son exactamente los que salieron con su versión. También están en [Steerbar-plugins.zip](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip), por si prefieres copiarlos tú.
+En **Ajustes › Plugins**, pulsa **Buscar actualizaciones**. Si aparece una versión nueva, abre la ficha y pulsa **Actualizar**. Se conserva lo que guarda el plugin. Si ejecuta un programa, revísalo y vuelve a encenderlo. Steerbar solo ofrece este cambio para versiones oficiales sin modificaciones.
+
+**Añadir plugin** consulta el catálogo firmado en GitHub. Steerbar comprueba cada descarga y guarda el último catálogo válido. Los plugins compatibles pueden publicarse entre versiones de la app. El [ZIP de la última versión de Steerbar](https://github.com/steerbar/steerbar/releases/latest/download/Steerbar-plugins.zip) sigue disponible para instalación manual y puede contener versiones anteriores.
 
 | Plugin | Qué hace |
 | --- | --- |
-| **Hermes** | Enseña en directo las conversaciones de Hermes de este ordenador, en todos sus perfiles. Solo mira |
-| **Pi** | Lo mismo con las de Pi. Solo mira |
-| **Apariencias de Mati** | Papel cálido para Claude, grafito para ChatGPT y negro con espectro para Hermes |
+| **Hermes** | Sigue todos los perfiles. En chats locales puedes escribir, abrir conversaciones, responder preguntas y decidir permisos |
+| **Notas** | Apuntes con listas, casillas, enlaces y capturas. Cada nota es un archivo tuyo |
 | **HyperGlass Live** | Convierte la tarjeta en cristal: refracta en directo lo que tengas detrás. Es el cristal de [RustyFiles](https://github.com/gelenmedya/rustyfiles) |
 
 Para poner el cristal, enciende **HyperGlass Live** y elige **Humo** o **Hielo** en **Ajustes › Aspecto**. Humo es oscuro, y se oscurece más si detrás hay algo claro; Hielo es claro. Los permisos y las preguntas salen siempre sobre su color, para que se lean bien. El plugin mira tu pantalla para refractarla, pero no guarda ni envía nada, y deja de mirar al esconder la tarjeta, al cambiar de apariencia o al apagarlo. En tus capturas sale cuando sale la tarjeta. Para eso hace falta Windows 11 24H2 o uno más nuevo: en los anteriores, con **General › Salir en mis capturas de pantalla** encendido no hay cristal, porque se reflejaría a sí mismo.
 
+Con **Hermes** abierto, elige una pestaña y pulsa **Enter** para enviar. Si está trabajando, tu mensaje le sirve para cambiar de rumbo. Para dejarle otro turno escribe `/queue` seguido del mensaje. **＋ › Conversación nueva de Hermes** empieza en el perfil principal, en tu carpeta de usuario. Puedes responder con los botones, escribir o dictar. Si Hermes no confirma el envío, comprueba el chat antes de repetirlo.
+
 ¿Quieres hacer uno? La [guía](https://steer.bar/hacer-un-plugin.md) empieza con un agente entero en 40 líneas, y la de [apariencias](https://steer.bar/apariencias.md), con dos archivos.
+
+## Notas
+
+Enciende el plugin **Notas** y sale su icono en la barra. Púlsalo para ver tus notas, abrir una o empezar otra. Se escriben en una ventana al lado de la tarjeta, la misma donde se ven las capturas en grande, y se guardan solas.
+
+- **Escribir:** la primera línea es el título. Abajo están los botones de los títulos, las listas, las casillas, la negrita y lo demás. Si prefieres no soltar el teclado, empieza la línea con `#`, `-`, `1.` o `[]` y un espacio.
+- **Enlaces:** pega una dirección y ya funciona. Si la pegas encima de unas palabras seleccionadas, el enlace son ellas. Al pulsar un enlace puedes abrirlo o cambiarlo, y con Ctrl se abre directamente.
+- **Imágenes y capturas:** pégalas, suéltalas encima o recorta la pantalla desde la propia nota. Y con una captura de un agente en grande, la hoja de arriba la lleva a la nota que elijas.
+- **Cada nota es un archivo de texto** (`.md`) que se llama como su título, en la carpeta **Notas de Steerbar** de tus Documentos. Sus imágenes van al lado, en `imagenes`. Puedes abrirlas con otros programas, y lo que cambies en ellos sale aquí. Si una cambia en los dos sitios a la vez, se guardan las dos versiones.
+- **En otra carpeta:** escribe su ruta en un archivo `carpeta.txt`, dentro de `.steerbar\plugins-datos\notas`.
+- **Al borrar una**, va a la Papelera, y sus imágenes se quedan en la carpeta. Si quitas el plugin, tus notas siguen donde estaban.
 
 ---
 
@@ -255,6 +273,7 @@ Un plugin es **una carpeta con un archivo `steerbar.json`**. Puede traer una de 
 | **Algo que escucha** | Enterarse de lo que hacen los demás agentes: apuntarlo, avisar en otro sitio, encender una luz | Sí |
 | **Apariencias** | Los colores, la letra, los tamaños y los fondos de la tarjeta | No |
 | **Un fondo** | Pintar detrás de la tarjeta: cristal, una escena, lo que quieras. En Windows | Sí |
+| **Páginas** | Textos que se leen y se escriben al lado de la tarjeta: notas, recetas, un guion | Sí |
 
 El programa puede estar hecho en lo que quieras. Para JavaScript, Python y Rust hay una pieza que se encarga de hablar con Steerbar.
 
@@ -300,6 +319,7 @@ Ahora abre `eco.mjs` y cambia lo que hace. Cada vez que cambies algo, Steerbar t
 | `listens` | `true` si quiere enterarse de lo que hacen los demás agentes |
 | `skins` | Los archivos de sus apariencias |
 | `backdrop` | `true` si pinta detrás de la tarjeta mientras lleva puesta una de sus apariencias. Hasta la 1.1.0, Steerbar solo pone la apariencia |
+| `pages` | El botón de sus páginas en la barra: `{ "icon": "icono.svg", "color": "#ffd166" }`, como los de un agente. Hasta la 1.2.0, Steerbar no sabe qué es |
 
 Si algo está mal, Steerbar no lo abre y dice qué es en **Ajustes › Plugins**.
 
@@ -307,8 +327,8 @@ Si algo está mal, Steerbar no lo abre y dice qué es en **Ajustes › Plugins**
 
 | Carpeta | Qué es |
 | --- | --- |
-| `hermes`, `pi` | Los agentes que antes iban dentro de la app. Son programas en Rust |
-| `apariencias` | Un estilo para cada agente. Hecho por Steerbar |
+| `hermes` | Agente en Rust con un cliente en Python para el servicio local de Hermes |
+| `notas` | Notas que son archivos de texto en la carpeta de Documentos. También en Rust |
 | `hyperglass-live` | Un fondo en Rust: cristal que refracta lo que haya en la pantalla, con el motor de [RustyFiles](https://github.com/gelenmedya/rustyfiles) |
 | `ejemplos/eco` | Un agente entero en 40 líneas de JavaScript. **Es la mejor plantilla para empezar** |
 | `ejemplos/diario` | Uno que escucha, en Python: apunta en un archivo por día lo que terminan tus agentes |
@@ -519,6 +539,77 @@ Tu ventana está en la pantalla de alguien que trabaja o que juega:
 
 ---
 
+# Páginas
+
+Notas, recetas, un guion: tú los guardas y Steerbar pone el editor.
+
+Con `pages`, tu plugin tiene textos que se leen y se escriben desde Steerbar. La tarjeta enseña la lista y, al pulsar uno, se abre al lado, en su propia ventana, con un editor que ya está hecho: títulos, listas, casillas, enlaces, código e imágenes. **Tú solo dices cuáles hay y guardas lo que te llegue.**
+
+Este es un plugin entero, con un archivo por página. En su `steerbar.json` lleva `"pages": {}`:
+
+```js
+import fs from 'node:fs'
+import path from 'node:path'
+import { open } from './steerbar.mjs'
+
+const app = await open(), at = id => path.join(app.data, id)
+const ids = () => fs.readdirSync(app.data).filter(id => id.endsWith('.md'))
+const read = id => {
+  const text = fs.readFileSync(at(id), 'utf8')
+  return { id, title: text.split('\n')[0].replace(/^#+ /, ''), text, version: String(fs.statSync(at(id)).mtimeMs) }
+}
+const show = () => app.pages(ids().map(id => ({ ...read(id), text: undefined })), { new: 'Nueva receta', folder: app.data })
+
+app.on('page', ({ do: what, page, text }) => {
+  const id = page || Date.now() + '.md'
+  if (page && !ids().includes(page)) throw new Error('Esa ya no está')
+  if (what === 'save') fs.writeFileSync(at(id), text)
+  if (what === 'delete') fs.rmSync(at(id))
+  show()
+  if (what === 'open' || what === 'save') return { page: read(id) }
+})
+show()
+```
+
+El de verdad, con sus imágenes, es [`notas`](https://github.com/steerbar/steerbar/tree/main/plugins/notas).
+
+## Contar cuáles hay
+
+A `app.pages` se le da la lista, en el orden en que tiene que salir. Repetir la misma no cuesta nada.
+
+| Campo | Qué es |
+| --- | --- |
+| `id` | Su nombre por dentro. Obligatorio |
+| `title`, `note` | El título y, debajo, sus primeras palabras |
+| `at` | Cuándo ha cambiado, en milisegundos |
+| `version` | Algo que cambie cuando cambie su texto: una fecha, una huella. Si cambia mientras está abierta, Steerbar la vuelve a pedir |
+
+Al lado de la lista van `new`, lo que pone en el botón de empezar otra, y `folder`, la carpeta donde están, si son archivos, para poder abrirla. Sin ellos, no salen esos botones.
+
+## Hacer lo que se pida
+
+Lo que hay que hacer con una página llega a `page`, de una cosa en una:
+
+| `do` | Qué te llega | Qué devuelves |
+| --- | --- | --- |
+| `open` | `page`, su `id` | `{ page: { id, title, text, version, at } }` |
+| `save` | `page`, `text` y `version` | Lo mismo, y no hace falta `text`. Si `page` viene vacío, es una nueva |
+| `close` | `page` | Nada: ya no se está escribiendo en ella |
+| `delete` | `page` | Nada. A la persona ya se le ha preguntado |
+| `attach` | `mime` y `data`, una imagen en base64 | `{ src }`: cómo se la nombra en el texto |
+| `picture` | `src`, una de las que nombra el texto | `{ mime, data }`, con sus bytes |
+
+- **El texto es Markdown.** Steerbar lo guarda solo, un momento después de cada pausa, y no cambia las líneas que nadie toca.
+- **No pises lo que haya escrito otro.** En `save`, `version` es la última que diste. Si la tuya ya es otra, guarda lo que te llega aparte, devuelve el `id` de esa copia y explícalo en `notice`, al lado de `page`.
+- **El `id` puede cambiar al guardar.** Por ejemplo, para que el archivo se llame como el título. Steerbar sigue con el que le devuelvas.
+- **Si algo falla, lanza un error.** La persona lee su mensaje y lo que ha escrito no se pierde: Steerbar vuelve a probar.
+- **Desconfía de `src`.** Sale del texto, y un texto se puede traer de cualquier sitio. Da solo imágenes de tu carpeta, nunca una dirección de la red.
+- Un texto puede ocupar 2 MB, y una imagen, 5 MB. Las imágenes son png, jpg, gif o webp. Contesta antes de 15 segundos.
+
+En Python se llaman igual: `app.pages(pages, new='…', folder='…')` y `@app.on('page')`, que recibe un diccionario y devuelve otro. En Rust son `app.pages(new, folder, pages)` y, para contestar a lo que llega en `News::Heard`, `app.page(&news["ask"], Ok(json!({ … })))`.
+
+---
+
 # Antes de compartirlo
 
 Lo que hay que mirar para que no moleste a nadie.
@@ -582,6 +673,8 @@ Lo que dice tu programa:
 | `{"type":"image","session":"1","id":"i1","mime":"image/png","tool":"…","data":"…"}` | Una captura, en base64 |
 | `{"type":"usage","limits":[…]}` | Lo gastado de la cuenta |
 | `{"type":"backdrop","ready":true,"captured":true}` | Si ya se ve lo que pintas detrás de la tarjeta, y si sale en las capturas. Una a cada `backdrop` que te llegue. Si no puedes pintar mientras ella salga en las capturas, di que no a las dos cosas: la tarjeta lo explica |
+| `{"type":"pages","new":"…","folder":"…","pages":[{"id":"…","title":"…","note":"…","at":0,"version":"…"}]}` | Las páginas que tiene, enteras cada vez que cambia algo |
+| `{"type":"page","ask":1,"page":{…}}` | Lo que se le ha pedido de una, con el mismo `ask`. Hay que contestar siempre, aunque no haya nada que decir: `{"type":"page","ask":1}`. Si no ha podido ser, `error` |
 
 Lo que le llega:
 
@@ -594,6 +687,7 @@ Lo que le llega:
 | `{"type":"answer","session":"1","request":"p1","answer":{…}}` | La respuesta a lo que pidió. Se confirma con `closed` |
 | `now`, `session`, `text`, `gone`, `request`, `closed` | Lo que hacen los demás, si escucha. `now` trae cómo está todo; el resto, cada novedad |
 | `{"type":"backdrop","hwnd":1,"pid":1,"skin":"…","captured":true,"pieces":[…]}` | Dónde está la tarjeta, si pinta detrás. Con `hwnd` a cero y sin `pieces`, tiene que quitarlo todo |
+| `{"type":"page","ask":1,"do":"save","page":"…","text":"…","version":"…"}` | Qué hay que hacer con una página, si las tiene. Se contesta con `page` |
 
 Con el tiempo pueden llegar líneas nuevas. **Las que no conozcas, sáltatelas.**
 
@@ -785,7 +879,7 @@ Hay colores que no cambian con ninguna apariencia, para que signifiquen siempre 
 - Empieza por `surface`, `raised`, `primary`, `secondary` y `quiet`. Con eso ya tienes nueve décimas partes.
 - `brand` sin decir deja a cada agente con su color. Es lo más cómodo si no quieres hacer una para cada uno.
 - Mírala con un permiso esperando, con el plan a medias y con la isla abierta: son las pantallas que más se usan.
-- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) es una clara sencilla. [`apariencias/proveedores.json`](https://github.com/steerbar/steerbar/tree/main/plugins/apariencias/proveedores.json), una con un estilo para cada agente, con degradados y otra letra.
+- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) es una clara sencilla, para partir de ella.
 
 ---
 
@@ -828,7 +922,7 @@ node plugins/montar.mjs              los compila y los deja en plugins/listos
 node plugins/montar.mjs --instalar   y además los pone en el Steerbar de este ordenador
 ```
 
-**Añadir**, en **Ajustes › Plugins**, descarga los de la versión publicada y comprueba el archivo byte a byte. Cuando publiques otros, cambia `PACK`, `SIZE` y `SHA256` en `app/nucleo/src/addons/store.rs` para que coincidan.
+**Añadir plugin** y **Buscar actualizaciones** en **Ajustes › Plugins** consultan el catálogo firmado de Steerbar. Cada entrada indica la versión del plugin, la API que necesita y la huella de su descarga. Para actualizar, conserva el `id`, aumenta la versión de tres números en `steerbar.json` y guarda los datos del usuario fuera de la carpeta del programa, en `data`. Los plugins de terceros se pueden seguir instalando a mano.
 
 Las pruebas: `cargo test` en esta carpeta.
 
@@ -836,7 +930,9 @@ Las pruebas: `cargo test` en esta carpeta.
 
 El dictado usa [TinyASR](https://github.com/dkaraush/tinyasr), de Telegram (licencia GPL 3.0), con Silero VAD (MIT). El modelo grande es Parakeet TDT 0.6B v3, de NVIDIA (CC BY 4.0), y va con el motor sherpa-onnx (Apache 2.0) y ONNX Runtime (MIT).
 
-La voz que te lee es [Pokka Mini](https://github.com/bgub/pokka), de Ben Gubler (Apache 2.0). Sus voces salen de grabaciones de CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN y Czech Speech Combined (CC BY 4.0), de OpenTTS Ukrainian (Apache 2.0) y de Kyutai, Voice-Zero y Mana-TTS (CC0). Reconoce el idioma de cada texto con lo aprendido de las frases de [Tatoeba](https://tatoeba.org) (CC BY 2.0). Los títulos cortos los hace [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), de Paul Richez (MIT).
+La voz que te lee es [Pokka Mini](https://github.com/bgub/pokka), de Ben Gubler (Apache 2.0), y lleva dentro Mimi, de Kyutai (CC BY 4.0). Sus voces salen de grabaciones de CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN y Czech Speech Combined (CC BY 4.0), de OpenTTS Ukrainian (Apache 2.0) y de Kyutai, Voice-Zero y Mana-TTS (CC0). Reconoce el idioma de cada texto con lo aprendido de las frases de [Tatoeba](https://tatoeba.org) (CC BY 2.0). Los títulos cortos los hace [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), de Paul Richez (MIT).
+
+La lista entera, con sus licencias, está en [los avisos de la app](https://github.com/steerbar/steerbar/blob/main/app/THIRD-PARTY-NOTICES.txt) y en [los de los plugins](https://github.com/steerbar/steerbar/blob/main/plugins/THIRD-PARTY-NOTICES.txt).
 
 Claude es de Anthropic, y ChatGPT y Codex, de OpenAI. Steerbar no es de ninguna de las dos ni tiene relación con ellas.
 

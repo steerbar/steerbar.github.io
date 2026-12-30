@@ -256,11 +256,16 @@ function drawSaid(n, text) {
 function drawShot(n) {
   const box = el('div'), strip = el('div', 'strip')
   const pick = k => {
-    const { img } = n.shots[k]
+    const { id, img } = n.shots[k]
     box.querySelector('.shot-big')?.remove()
     img.className = 'shot-big'
     img.alt = tr('shots.one')
-    img.onclick = () => openPanel('shots')
+    img.onclick = async () => {
+      if (!await openShot(n.session, id)) return panel === 'shots' || openPanel('shots')
+      // Ya se ve en grande ahí al lado
+      for (const a of state.keys()) dropNotices(a, x => x === n)
+      refresh()
+    }
     box.prepend(img)
     ;[...strip.children].forEach((b, i) => b.classList.toggle('on', i === k))
   }

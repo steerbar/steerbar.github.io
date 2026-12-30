@@ -46,6 +46,8 @@ class Steerbar {
   #frame = null
   #painted = Promise.resolve()
   #lease
+  #listed = ''
+  #paged = Promise.resolve()
 
   /** Lo que hacen los demás agentes, si tu plugin escucha. Cada una es un `State` con `id`, `app`, `online`, `turn` y `text`. */
   sessions = new Map()
@@ -126,6 +128,23 @@ class Steerbar {
     tell({ type: 'usage', limits })
   }
 
+  /* ---------- Si tienes páginas ---------- */
+
+  /**
+   * Las páginas que tienes, para la lista de la tarjeta y en ese orden. Al pulsar una se abre en una ventana aparte, y
+   * lo que haya que hacer con ella te llega a `page`. Repetir lo mismo no cuesta nada.
+   * @param {{id:string, title?:string, note?:string, at?:number, version?:string}[]} pages `note` son sus primeras
+   *   palabras; `at`, cuándo se cambió, en milisegundos; `version`, algo que cambie cuando cambie su texto
+   * @param {{new?:string, folder?:string}} [more] `new` es lo que pone en el botón de empezar otra: sin él, no lo hay.
+   *   `folder` es donde están, si son archivos.
+   */
+  pages(pages, { new: another = '', folder = '' } = {}) {
+    const news = { type: 'pages', new: another, folder, pages }, now = JSON.stringify(news)
+    if (now === this.#listed) return
+    this.#listed = now
+    tell(news)
+  }
+
   /* ---------- Lo que pasa ---------- */
 
   /**
@@ -143,6 +162,12 @@ class Steerbar {
    * Si tu plugin pinta detrás de ella: `backdrop` {hwnd, pid, skin, captured, pieces}, dónde está cada pieza. Coloca
    * lo tuyo, haz que salga en las capturas solo si `captured` es `true`, y devuelve `true` si ya se ve. Sin piezas,
    * quítalo todo.
+   *
+   * Si tienes páginas: `page` {do, page, …}, lo que se te pide de una, de una en una. Devuelve la respuesta:
+   *   `open` y `save` {text, version} → { page: {id, title, text, version, at} }. Sin `page`, `save` es una nueva.
+   *   `attach` {mime, data} → { src }, cómo se nombra esa imagen en el texto. `picture` {src} → { mime, data }.
+   *   `close` y `delete` → nada. En `data`, los bytes van en base64; los tuyos, como quieras.
+   * Si algo sale mal, lanza un error: la persona lee su mensaje.
    */
   on(what, ear) {
     this.#ears.set(what, [...this.#ears.get(what) ?? [], ear])
@@ -190,10 +215,28 @@ class Steerbar {
     })
   }
 
+  /** De una en una: guardar y cerrar la misma página no se pueden cruzar */
+  #turn({ type, ask, ...order }) {
+    this.#paged = this.#paged.then(async () => {
+      let made
+      try {
+        const [ear] = this.#ears.get('page') ?? []
+        if (!ear) throw new Error('este plugin no tiene páginas')
+        made = await ear(order)
+        if (made?.data && typeof made.data !== 'string') made = { ...made, data: Buffer.from(made.data).toString('base64') }
+      } catch (e) {
+        console.error(e)
+        made = { error: String(e?.message ?? e) }
+      }
+      tell({ type, ask, ...made })
+    })
+  }
+
   /** @internal */
   hear(news) {
     switch (news.type) {
       case 'message': case 'new': this.#deliver(news); break
+      case 'page': this.#turn(news); break
       case 'language': this.#emit('language', this.language = news.language); break
       case 'backdrop': this.#paint(news); break
       case 'answer': {

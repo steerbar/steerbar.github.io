@@ -64,7 +64,7 @@
   const repeats = () => on.innerText.trim() === words && ![on, ...on.querySelectorAll('*')].some(cut)
 
   function show() {
-    if (!words || stage.classList.contains('travelling') || repeats()) return
+    if (!words || !loud.hidden || stage.classList.contains('travelling') || repeats()) return
     tip.hidden = false
     draw()
     if (on.ariaLabel !== words) on.setAttribute('aria-describedby', 'tip')
@@ -109,6 +109,6 @@
   document.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) enter(owner(e.target)) })
   document.addEventListener('focusout', e => { if (on?.contains(e.target)) leave() })
   // You are already doing something: it goes away, and doesn't come back until you leave and enter again
-  for (const type of ['pointerdown', 'keydown', 'wheel', 'nudge']) document.addEventListener(type, hide, { capture: true, passive: true })
+  for (const type of ['pointerdown', 'keydown', 'wheel', 'nudge', 'loud']) document.addEventListener(type, hide, { capture: true, passive: true })
   document.addEventListener('scroll', e => { if (on && e.target.contains(on)) hide() }, { capture: true, passive: true })
 }

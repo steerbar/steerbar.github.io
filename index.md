@@ -27,6 +27,7 @@
 - [Un agente](https://steer.bar/agente.md): Que el tuyo tenga su icono en la barra, con su plan, sus mensajes y sus permisos.
 - [Algo que escucha](https://steer.bar/escuchar.md): Entérate de lo que hacen los demás: apúntalo, avisa en otro sitio o enciende una luz.
 - [Un fondo](https://steer.bar/fondo.md): Pinta lo que quieras detrás de la tarjeta: un cristal, un vídeo o una escena.
+- [Páginas](https://steer.bar/paginas.md): Notas, recetas, un guion: tú los guardas y Steerbar pone el editor.
 - [Antes de compartirlo](https://steer.bar/compartir.md): Lo que hay que mirar para que no moleste a nadie.
 - [Sin las piezas](https://steer.bar/protocolo.md): Qué se dicen Steerbar y tu programa, para hacerlo en cualquier lenguaje.
 - [Hacer una apariencia](https://steer.bar/apariencias.md): Colores, letra, tamaños y fondos. Es una lista de valores, no código.

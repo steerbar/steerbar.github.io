@@ -1,4 +1,4 @@
-import{n as e}from"./dia.Ci7kAK4y.js";import{t}from"./terreno.BxxefL_C.js";var n=`uniform sampler3D uNoise;
+import{n as e}from"./dia.ar5IseKw.js";import{t}from"./terreno.BxxefL_C.js";var n=`uniform sampler3D uNoise;
 uniform vec2 uWind;
 uniform float uTime;
 const float SKY_LOW = 40.0, SKY_HIGH = 78.0;

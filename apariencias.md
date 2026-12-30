@@ -184,4 +184,4 @@ Hay colores que no cambian con ninguna apariencia, para que signifiquen siempre 
 - Empieza por `surface`, `raised`, `primary`, `secondary` y `quiet`. Con eso ya tienes nueve décimas partes.
 - `brand` sin decir deja a cada agente con su color. Es lo más cómodo si no quieres hacer una para cada uno.
 - Mírala con un permiso esperando, con el plan a medias y con la isla abierta: son las pantallas que más se usan.
-- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) es una clara sencilla. [`apariencias/proveedores.json`](https://github.com/steerbar/steerbar/tree/main/plugins/apariencias/proveedores.json), una con un estilo para cada agente, con degradados y otra letra.
+- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) es una clara sencilla, para partir de ella.

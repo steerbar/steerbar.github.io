@@ -154,7 +154,7 @@ if (juego) {
     encargo: { working: JUGANDO, thinking: JUGANDO, permission: t('Te necesita un momento. Contéstale en la tarjeta.', 'It needs you for a moment. Answer on the card.'), done: t('Ya está. Ahora saltas un 20 % más.', 'Done. Now you jump 20% higher.') },
     pregunta: { question: t('Quiere saber algo. Elige tú el salto.', 'It wants to know something. You choose the jump.'), working: t('Claude sigue trabajando.', 'Claude keeps working.') },
     varias: { working: t('Tres conversaciones, una pestaña para cada una.', 'Three conversations, one tab for each.'), permission: t('La que te necesita pasa delante.', 'The one that needs you comes to the front.') },
-    agente: { working: t('Hermes llega con un plugin, y sale como los demás.', 'Hermes comes with a plugin, and looks just like the others.') },
+    agente: { working: t('Otro agente llega con un plugin, y sale como los demás.', 'Another agent comes with a plugin, and looks just like the others.') },
     apariencia: { working: t('La misma tarjeta, con una apariencia clara.', 'The same card, with a light theme.') },
   }
   let caso = 'encargo', alto = 180, solo = true, saltando = null, empezado = false, aLaVista = false

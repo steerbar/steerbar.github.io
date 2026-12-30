@@ -10,13 +10,17 @@ What the agent is doing now and how long it has taken, the plan with its steps, 
 
 They make the card bigger for a while. Keep the mouse over it to read them before it shrinks back. The **Screenshots** button brings the pictures back, even after you close Steerbar and open it again.
 
+## A bigger look at a screenshot
+
+Click it and it opens next to the card, in a window of its own, without taking your focus. Zoom in with the mouse wheel or a double-click, and go to the others with the arrows on the sides. Move the window by its top bar and stretch it by its edges.
+
 ## When it finishes
 
 The result opens in a panel, along with the last things the agent did, and stays there until you close it. You can copy it, or open the conversation in its app or its terminal. If it’s long, keep reading with the mouse wheel or click **View full reply**. To reply, use the text box; if the card is collapsed or the result is from another conversation, click the result’s title first. If several finish, the top of the panel says how many more there are: click that to go to the next one. Errors appear the same way, in red. If you have a draft or a pending permission request, the result waits.
 
 ## Read aloud
 
-With **Settings › Voice › Read aloud** turned on, you hear what the agent says as it works and, when it finishes, its reply, without any code they have inside. The first time, you need to download the voice: about 160 MB, from Hugging Face. It speaks 13 languages, and if a text is in a different one from the voice you chose, a voice in that language reads it. You only hear the conversation you see on the card and, while it talks, the face moves its mouth. To silence it, use the button that appears on the bar: it says nothing more until the reply. Closing the reply stops it too, and its speaker lets you hear it again.
+With **Settings › Voice › Read aloud** turned on, you hear what the agent says as it works and, when it finishes, its reply, without any code they have inside. The first time, you need to download the voice: about 160 MB, from Hugging Face. It speaks 13 languages, and if a text is in a different one from the voice you chose, a voice in that language reads it. You only hear the conversation you see on the card and, while it talks, the face moves its mouth. To silence it, use the button that appears on the bar: it says nothing more until the reply. Closing the reply stops it too, and its speaker lets you hear it again. Rest the mouse on either of those two buttons for a moment and the volume appears.
 
 ## The icons on the bar
 

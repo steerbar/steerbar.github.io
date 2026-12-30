@@ -12,6 +12,7 @@ A plugin is **a folder with a `steerbar.json` file**. It can bring one of these 
 | **Something that listens** | Finding out what the other agents are doing: write it down, notify you somewhere else, turn on a light | Yes |
 | **Themes** | The card’s colors, fonts, sizes and backgrounds | No |
 | **A backdrop** | Paint behind the card: glass, a scene, anything you like. On Windows | Yes |
+| **Pages** | Texts you read and write beside the card: notes, recipes, a script | Yes |
 
 The program can be written in anything you like. For JavaScript, Python and Rust there’s a kit file that takes care of talking to Steerbar.
 
@@ -57,6 +58,7 @@ Now open `eco.mjs` and change what it does. Every time you change something, Ste
 | `listens` | `true` if it wants to know what the other agents are doing |
 | `skins` | The files of its themes |
 | `backdrop` | `true` if it paints behind the card while one of its themes is on. Up to version 1.1.0, Steerbar only applies the theme |
+| `pages` | The button for its pages on the bar: `{ "icon": "icono.svg", "color": "#ffd166" }`, like an agent’s. Up to version 1.2.0, Steerbar doesn’t know what it is |
 
 If something is wrong, Steerbar doesn’t open the plugin and says what it is in **Settings › Plugins**.
 
@@ -64,8 +66,8 @@ If something is wrong, Steerbar doesn’t open the plugin and says what it is in
 
 | Folder | What it is |
 | --- | --- |
-| `hermes`, `pi` | The agents that used to be built into the app. They’re programs in Rust |
-| `apariencias` | Mati’s themes: a style for each agent. Made by Steerbar |
+| `hermes` | A Rust agent with a Python client for the local Hermes service |
+| `notas` | Notes that are text files in your Documents folder. Also in Rust |
 | `hyperglass-live` | A backdrop in Rust: glass that refracts whatever is on the screen, with the [RustyFiles](https://github.com/gelenmedya/rustyfiles) engine |
 | `ejemplos/eco` | A complete agent in 40 lines of JavaScript. **It’s the best template to start from** |
 | `ejemplos/diario` | One that listens, in Python: it keeps one file per day with what your agents finish |

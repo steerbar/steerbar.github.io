@@ -23,6 +23,12 @@ button{border:0;padding:0;background:none;text-align:inherit;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .icons{position:absolute;width:0;height:0}
+/* La inicial de un agente que no trae dibujo */
+svg text{fill:currentColor;stroke:none;font:600 13px 'Segoe UI',system-ui,sans-serif}
+/* El icono que trae un plugin. Si está dibujado con `currentColor` se pinta del color que toque,
+   como los de siempre; si no, sale con los suyos. */
+.glyph{background:currentColor;mask:var(--icon) center/contain no-repeat}
+.glyph.own{background:var(--icon) center/contain no-repeat;mask:none}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 .shell,.shell body{height:100vh;overflow:hidden}

@@ -18,7 +18,7 @@ node plugins/montar.mjs              los compila y los deja en plugins/listos
 node plugins/montar.mjs --instalar   y además los pone en el Steerbar de este ordenador
 ```
 
-**Añadir**, en **Ajustes › Plugins**, descarga los de la versión publicada y comprueba el archivo byte a byte. Cuando publiques otros, cambia `PACK`, `SIZE` y `SHA256` en `app/nucleo/src/addons/store.rs` para que coincidan.
+**Añadir plugin** y **Buscar actualizaciones** en **Ajustes › Plugins** consultan el catálogo firmado de Steerbar. Cada entrada indica la versión del plugin, la API que necesita y la huella de su descarga. Para actualizar, conserva el `id`, aumenta la versión de tres números en `steerbar.json` y guarda los datos del usuario fuera de la carpeta del programa, en `data`. Los plugins de terceros se pueden seguir instalando a mano.
 
 Las pruebas: `cargo test` en esta carpeta.
 
@@ -26,7 +26,9 @@ Las pruebas: `cargo test` en esta carpeta.
 
 El dictado usa [TinyASR](https://github.com/dkaraush/tinyasr), de Telegram (licencia GPL 3.0), con Silero VAD (MIT). El modelo grande es Parakeet TDT 0.6B v3, de NVIDIA (CC BY 4.0), y va con el motor sherpa-onnx (Apache 2.0) y ONNX Runtime (MIT).
 
-La voz que te lee es [Pokka Mini](https://github.com/bgub/pokka), de Ben Gubler (Apache 2.0). Sus voces salen de grabaciones de CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN y Czech Speech Combined (CC BY 4.0), de OpenTTS Ukrainian (Apache 2.0) y de Kyutai, Voice-Zero y Mana-TTS (CC0). Reconoce el idioma de cada texto con lo aprendido de las frases de [Tatoeba](https://tatoeba.org) (CC BY 2.0). Los títulos cortos los hace [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), de Paul Richez (MIT).
+La voz que te lee es [Pokka Mini](https://github.com/bgub/pokka), de Ben Gubler (Apache 2.0), y lleva dentro Mimi, de Kyutai (CC BY 4.0). Sus voces salen de grabaciones de CSTR VCTK, Google FLEURS-R, SIWIS, Thorsten-Voice, IISc SYSPIN y Czech Speech Combined (CC BY 4.0), de OpenTTS Ukrainian (Apache 2.0) y de Kyutai, Voice-Zero y Mana-TTS (CC0). Reconoce el idioma de cada texto con lo aprendido de las frases de [Tatoeba](https://tatoeba.org) (CC BY 2.0). Los títulos cortos los hace [Aparté Titler](https://huggingface.co/apartejs/aparte-titler), de Paul Richez (MIT).
+
+La lista entera, con sus licencias, está en [los avisos de la app](https://github.com/steerbar/steerbar/blob/main/app/THIRD-PARTY-NOTICES.txt) y en [los de los plugins](https://github.com/steerbar/steerbar/blob/main/plugins/THIRD-PARTY-NOTICES.txt).
 
 Claude es de Anthropic, y ChatGPT y Codex, de OpenAI. Steerbar no es de ninguna de las dos ni tiene relación con ellas.
 

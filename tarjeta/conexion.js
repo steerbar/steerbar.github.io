@@ -73,6 +73,8 @@ function receive(m) {
     case 'agents': setHouse(m); break
     case 'usage': usage[m.app] = m.set; break
     case 'addons': setAddons(m.addons); break
+    case 'pages': homes.set(m.plugin, m); break
+    case 'canvas': onCanvas = m.show; break
     default: return
   }
   refresh()
@@ -87,6 +89,9 @@ function hello(m) {
   terminal = !!m.terminal
   usage = m.usage ?? {}
   document.documentElement.classList.toggle('shell', shell)
+  homes.clear()
+  for (const one of m.pages ?? []) homes.set(one.plugin, one)
+  onCanvas = m.canvas?.show ?? null
   setAddons(m.addons)
   sessions.clear()
   each(m.sessions, s => { applySession(s.id, s.set, s.online, false); applyText(s.id, s.text, false) })

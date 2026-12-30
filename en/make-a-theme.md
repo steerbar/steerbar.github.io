@@ -184,4 +184,4 @@ Some colors don’t change with any theme, so that they always mean the same: th
 - Start with `surface`, `raised`, `primary`, `secondary` and `quiet`. That gets you nine tenths of the way.
 - Leaving out `brand` keeps each agent’s own color. It’s the easiest option if you don’t want to make one for each.
 - Look at it with a permission request waiting, with a plan halfway through and with the panel open: those are the screens you’ll use most.
-- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) is a simple light one. [`apariencias/proveedores.json`](https://github.com/steerbar/steerbar/tree/main/plugins/apariencias/proveedores.json) has a style for each agent, with gradients and a different font.
+- [`ejemplos/papel-claro`](https://github.com/steerbar/steerbar/tree/main/plugins/ejemplos/papel-claro) is a simple light one to start from.

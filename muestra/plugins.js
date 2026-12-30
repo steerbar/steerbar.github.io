@@ -5,10 +5,8 @@
 
 const NOTHING = { agents: [], all: [], offers: [], skin: null, chosen: '' }
 let addons = NOTHING, pluginBusy = '', addonError = ''
+let checkingPlugins = false, catalogStatus = '', lastCatalog = 0
 const pluginOf = id => addons.all.find(x => x.id === id)
-/* El nombre o la descripción de un plugin o de una apariencia, en el idioma de la tarjeta si quien lo ha hecho los ha
-   traducido. En la barra, un agente se llama siempre igual. */
-const textOf = (x, what) => (x.translations?.[locale] ?? x.translations?.[locale.split('-')[0]])?.[what] || x[what]
 
 function setAddons(news) {
   addons = news ?? NOTHING
@@ -17,6 +15,7 @@ function setAddons(news) {
 }
 
 async function askAddons(action, id = '', print = undefined) {
+  if (pluginBusy) return false
   if (action !== 'list') { pluginBusy = id; addonError = ''; refresh() }
   const r = await api('/ui/addons', { action, id, print })
   if (action !== 'list') pluginBusy = ''
@@ -24,6 +23,31 @@ async function askAddons(action, id = '', print = undefined) {
   else if (action !== 'list') addonError = r.reason
   refresh()
   return r.ok
+}
+/* La lista local se sigue leyendo cada tres segundos. Solo se consulta GitHub al entrar en la tienda
+   o al pedirlo, y el último catálogo comprobado sigue disponible si no hay conexión. */
+async function checkPlugins() {
+  if (checkingPlugins || pluginBusy) return
+  checkingPlugins = true
+  catalogStatus = addonError = ''
+  refresh()
+  const r = await api('/ui/addons', { action: 'catalog' })
+  checkingPlugins = false
+  if (r.ok) {
+    setAddons(r)
+    lastCatalog = Date.now()
+    catalogStatus = 'plugins.checked'
+  } else {
+    addonError = r.reason
+    catalogStatus = 'plugins.cached'
+  }
+  refresh()
+}
+
+function catalogControls() {
+  const check = button(tr(checkingPlugins ? 'plugins.checking' : 'plugins.check'), 'link', checkPlugins)
+  check.disabled = checkingPlugins || !!pluginBusy
+  return [check, ...wrong(addonError), ...(catalogStatus ? [el('p', 'hint', tr(catalogStatus))] : [])]
 }
 /* Someone adding one by hand sees it appear without closing settings */
 const lookForPlugins = () => askAddons('list')
@@ -55,17 +79,18 @@ function healthOf(x) {
   return x.state === 'on' ? ['done', tr('plugins.on')] : ['', tr('plugins.off')]
 }
 /* What it is, in two words */
-const kindOf = x => tr('plugins.' + (x.agent ? 'isAgent' : x.listens ? 'isListener' : x.backdrop ? 'isBackdrop' : x.run ? 'isProgram' : 'isTheme'))
+const kindOf = x => tr('plugins.' + (x.agent ? 'isAgent' : x.pages ? 'isPages' : x.listens ? 'isListener' : x.backdrop ? 'isBackdrop' : x.run ? 'isProgram' : 'isTheme'))
 
 function pluginIcon(x) {
-  if (!x.agent) return icon(x.skins.length && (x.backdrop || !x.run) ? 'skin' : 'plugin')
-  return coloured(emblem({ ...x, icon: x.agent.icon }), x.agent.color || PLAIN)
+  const own = x.agent || x.pages
+  if (!own) return icon(x.skins.length && (x.backdrop || !x.run) ? 'skin' : 'plugin')
+  return coloured(emblem({ ...x, icon: own.icon }), own.color || PLAIN)
 }
 const showPlugin = id => { addonError = ''; openSettings('plugins', id) }
 
 function pluginRow(x) {
   const [look, health] = healthOf(x), alert = look === 'wait'
-  const note = alert ? health : x.run ? tr('plugins.now', { what: kindOf(x), state: health }) : kindOf(x)
+  const note = x.update ? tr('plugins.available', x.update) : alert ? health : x.run ? tr('plugins.now', { what: kindOf(x), state: health }) : kindOf(x)
   // To turn one on you first have to see what it runs: the switch leads to its entry, and the button is there
   const flip = x.run && x.state !== 'wrong' && (on => on ? showPlugin(x.id) : askAddons('off', x.id))
   return folder(x.id, pluginIcon(x), textOf(x, 'name'), note, { on: x.on, flip, busy: pluginBusy === x.id, alert, right: !flip && x.skins.length ? el('span', 'later', looks(x)) : null }, () => pluginSheet(x))
@@ -76,12 +101,21 @@ function pluginRow(x) {
 /* Antes de encenderlo se ve qué abre y qué podrá hacer */
 function pluginSheet(x) {
   const rows = [], busy = pluginBusy === x.id, tells = textOf(x, 'description')
-  const act = (text, look, action) => { const b = button(busy ? tr('common.wait') : text, look, () => askAddons(action, x.id, x.print)); b.disabled = busy; return b }
+  const act = (text, look, action) => {
+    const b = button(busy ? tr('common.wait') : text, look, () => askAddons(action, x.id, action === 'update' ? x.update.print : x.print))
+    b.disabled = !!pluginBusy || (action === 'update' && checkingPlugins)
+    return b
+  }
+  if (x.update) {
+    if (x.run) rows.push(el('p', 'hint', tr('plugins.updateHint')))
+    rows.push(act(tr('plugins.update', x.update), 'wide', 'update'))
+  }
   if (tells) rows.push(el('p', 'tells', tells))
   if (x.state === 'wrong') rows.push(el('p', 'hint error', explain(x.problem)), el('p', 'hint', tr('plugins.fix')))
   else {
     const can = { write: tr('plugins.write'), new: tr('plugins.create'), ask: tr('plugins.approve') }, all = (x.can ?? []).map(what => can[what])
     if (x.agent) rows.push(line(tr('plugins.add', { name: x.name }), all.length ? tr('plugins.can', { list: joined.format(all) }) : tr('plugins.readOnly')))
+    if (x.pages) rows.push(line(tr('plugins.pages'), tr('plugins.pagesHint')))
     if (x.listens) rows.push(line(tr('plugins.listens'), tr('plugins.listensHint')))
     if (x.skins.length) rows.push(item(looks(x), tr(x.backdrop ? 'plugins.backdropHint' : 'plugins.themeHint'), false, () => openSettings('look')))
     if (x.run) rows.push(line(tr('plugins.run'), tr('plugins.trust')), el('div', 'cmd', x.run))
@@ -104,14 +138,14 @@ function pluginStore() {
   return [
     goBack(), el('h3', '', tr('plugins.ours')),
     ...offers.map(x => {
-      const get = button(pluginBusy === x.id ? tr('plugins.getting') : tr('common.add'), 'link', async () => { if (await askAddons('add', x.id)) showPlugin(x.id) })
+      const get = button(pluginBusy === x.id ? tr('plugins.getting') : tr('common.add'), 'link', async () => { if (await askAddons('add', x.id, x.print)) showPlugin(x.id) })
       const box = el('div', 'offer')
-      get.disabled = !!pluginBusy
+      get.disabled = !!pluginBusy || checkingPlugins
       get.ariaLabel = tr('common.add') + ' ' + textOf(x, 'name')
-      box.append(entry(x.agent ? emblem(x) : icon('skin'), textOf(x, 'name'), null, textOf(x, 'description'), null, 'full'), get)
+      box.append(entry(x.agent ? emblem(x) : icon(x.pages ? 'page' : 'skin'), textOf(x, 'name'), null, textOf(x, 'description'), null, 'full'), get)
       return box
     }),
-    ...wrong(addonError),
+    ...catalogControls(),
     el('p', 'hint', offers.length ? tr('plugins.oursHint') : tr('plugins.haveAll')),
     el('h3', '', tr('plugins.others')), el('p', 'hint', tr('plugins.othersHint')),
     button(tr('plugins.folder'), 'wide quiet', () => askAddons('folder')),
@@ -119,12 +153,16 @@ function pluginStore() {
 }
 
 SECTIONS.plugins = {
-  open: lookForPlugins,
-  data: () => [addons.all, addons.offers, pluginBusy, addonError],
+  open: () => {
+    lookForPlugins()
+    if (setting.page === 'store' && Date.now() - lastCatalog > 15 * 60 * 1000) checkPlugins()
+  },
+  data: () => [addons.all, addons.offers, pluginBusy, addonError, checkingPlugins, catalogStatus],
   draw: () => setting.page === 'store' ? pluginStore() : [
-    ...addons.all.flatMap(pluginRow), ...wrong(addonError),
+    ...addons.all.flatMap(pluginRow),
     el('p', 'hint', tr(addons.all.length ? 'plugins.tap' : 'plugins.none')),
     button(tr('plugins.more'), 'wide' + (addons.all.length ? ' quiet' : ''), () => openSettings('plugins', '', 'store')),
+    ...catalogControls(),
   ],
 }
 

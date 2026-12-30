@@ -106,6 +106,7 @@ function shape() {
         shortcuts.style.setProperty('--shift', (clamp(mid, pad, innerHeight - pad) - mid) + 'px')
         boxes.push(box(shortcuts))
       }
+      if (!loud.hidden) boxes.push(box(loud))
       if (!closed) boxes.push(box($('lower')))
       const edge = (i, pick, gap) => pick(...boxes.map(b => b[i])) + gap
       boxes = [[edge(0, Math.min, -10), edge(1, Math.min, -10), edge(2, Math.max, 10), edge(3, Math.max, 10)]]

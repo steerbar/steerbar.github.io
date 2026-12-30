@@ -44,7 +44,6 @@ if (!key) {
     'ventana-1': () => ({ ...SESSION.tienda(), app: 'chatgpt', project: '', cwd: '', name: 'Un cuento con un faro', model: 'Instant', tools: [], limits: [], final: { text: 'Hasta que una noche se encendió.' } }),
     codex: () => ({ ...SESSION.juego(), app: 'chatgpt', name: 'Arreglar el menú', limits: limitsAt(22) }),
     hermes: () => ({ ...SESSION.taller(), app: 'hermes', project: 'Perfil casa', cwd: '', name: 'Resumen de la semana', turn: { id: 'a', at: now() - 312e3, end: 0, reason: '' }, tasks: ['Leer los correos', 'Apuntar lo pendiente', 'Escribir el resumen', 'Dejarlo en el escritorio'].map((subject, i) => ({ id: String(i), subject, status: i < 1 ? 'completed' : i === 1 ? 'in_progress' : 'pending' })), tools: [tool('h1', 'Read', { file_path: 'notas/lunes.md' }), tool('h2', 'Paso', { description: 'Mirando el calendario' }, 'running')], agents: [], images: [], limits: [] }),
-    pi: () => ({ ...SESSION.juego(), app: 'pi', project: 'tienda', cwd: 'D:\\tienda', name: 'Ordenar el catálogo', limits: [], agents: [] }),
   }
   const BUILD = [{ toolName: 'Bash', ruleContent: 'npm run build:*' }]
   const LONG = 'cd "D:/Vestuario" && npm run build -- --modo produccion --salida dist/ropa \\\n  && node scripts/empaqueta.mjs --entrada dist/ropa --texturas 2048 --formato webp \\\n  && for t in gafas rueda chaqueta pantalon; do\n       node scripts/foto.mjs --prenda "$t" --luz estudio --salida "capturas/$t.png"\n     done \\\n  && node scripts/compara.mjs capturas referencia --umbral 0.02 > informe.txt \\\n  && git add dist/ropa capturas informe.txt \\\n  && git commit -m "Tableros nuevos: gafas, rueda, chaqueta y pantalón"'
@@ -62,7 +61,7 @@ if (!key) {
   let extras = [LAMP], twist = {}, dressed = '', gone = new Set(), follow = {}
   function addonsNow() {
     const have = [...SAMPLE.all, ...extras], all = have.filter(x => !gone.has(x.id)).map(x => ({ ...x, ...twist[x.id] })).sort((x, y) => x.id < y.id ? -1 : 1)
-    const offers = have.filter(x => gone.has(x.id)).map(x => ({ id: x.id, name: x.name, description: x.description, agent: !!x.agent }))
+    const offers = have.filter(x => gone.has(x.id)).map(x => ({ id: x.id, name: x.name, description: x.description, agent: !!x.agent, pages: !!x.pages }))
     return { all, offers, agents: SAMPLE.agents.filter(({ id }) => all.find(x => x.id === id)?.on), skin: SAMPLE.skins[dressed] ?? null, chosen: dressed }
   }
   downloadArt = async (plugin, file) => new Blob([SAMPLE.art[plugin + '/' + file]], { type: 'image/svg+xml' })
@@ -239,6 +238,7 @@ if (!key) {
         receive({ type: 'mouth', shape: pause ? 'rest' : left % 7 < 1 ? 'closed' : ['aa', 'ee', 'oo', 'ii', 'small'][Math.floor(Math.random() * 5)] })
       }, 90)
     },
+    volume() {},
     stop() { clearInterval(lipTimer); if (heardNow) { heardNow = null; tellReader() } },
   }
   const SCORE = { turns: 23, working: 8040000, longest: 4320000, tokens: 184300, tools: { Bash: 140, Read: 61, Grep: 22, Edit: 48, Write: 9, 'mcp__computer-use__screenshot': 25, 'mcp__computer-use__left_click': 12, WebSearch: 6, Agent: 5, TaskUpdate: 40 }, failed: 7, streak: 87, allowed: 14, denied: 2, files: 18, added: 1240, removed: 310, agents: { count: 5, actions: 120, tokens: 61200 } }
@@ -248,8 +248,10 @@ if (!key) {
     if (path === '/ui/voice') dictation[body.do](body)
     if (path === '/ui/read') reciting[body.do](body)
     if (path === '/ui/score') return { ok: true, ...SCORE }
+    // Aquí no hay otra ventana: las capturas se ven en la tarjeta
+    if (path === '/ui/canvas') return { ok: false, reason: tr('error.canvasOpen') }
     if (path === '/ui/addons') { ORDERS[body.action]?.(body.id); return { ok: true, ...addonsNow() } }
-    if (path === '/ui/shell' && body.action === 'options') return { ok: true, captured: false, gesture: true, updates: true, version: '1.2.0', ...body }
+    if (path === '/ui/shell' && body.action === 'options') return { ok: true, captured: false, gesture: true, updates: true, version: '1.3.0', ...body }
     if (path === '/ui/answer') setTimeout(close, 80, body.request, 'steerbar', body.answer.action)
     if (path === '/ui/agent') {
       follow = { ...follow, [body.id]: body.on }
@@ -317,7 +319,7 @@ if (!key) {
   /* La cara sola, con cada gesto y cada dibujo. En la app los elige lo que esté pasando (drawFace) */
   const realFace = drawFace
   /* Freshly installed: nothing turned on yet */
-  const NEW_HERE = { twist: { hermes: { on: false }, pi: { on: false } }, follow: { claude: false, chatgpt: false } }
+  const NEW_HERE = { twist: { hermes: { on: false }, notas: { on: false } }, follow: { claude: false, chatgpt: false } }
   const GESTURES = {
     'En reposo': ['idle'], 'Empezando': ['loading'], 'Trabajando': ['working'], 'Pensando': ['thinking'], 'Pide permiso': ['permission'], 'Pregunta': ['question'],
     'Terminado': ['done'], 'Plan entero': ['done', { face: 'plan' }], 'Error': ['error'], 'Dormida': ['idle', { face: 'asleep' }], 'Sorpresa': ['done', { first: 'surprise' }],
@@ -410,8 +412,8 @@ if (!key) {
       [22, 'Al abrir', { 'Empezando': () => { open({}); awaitingSnapshot = true; refresh() }, 'Sin ningún agente': () => { open({}, 'missing', NEW_HERE); refresh() }, 'Primeros pasos': () => { open({}, 'missing', NEW_HERE); devices = { claude: true, chatgpt: true }; inApp(startSetup) }, 'Cómo se ve': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(1) }, 'Y cómo la usas': () => { open({}); devices = { claude: true, chatgpt: true }; inApp(startSetup); turnTo(2) } }],
     ],
     'Plugins': [
-      [23, 'Agentes que añaden', { 'Hermes trabaja': () => { open({ taller: {}, hermes: {} }); look('hermes') }, 'Pi trabaja': () => { open({ taller: {}, pi: {} }); look('pi') }, 'Pi ha terminado': () => { open({ taller: {}, pi: {} }); look('pi'); later(() => finish('pi', 'answer')) }, 'Hermes te pregunta': () => { open({ taller: {}, hermes: {} }); look('hermes'); later(() => set('hermes', { status: 'waiting', waitingFor: 'input needed', asking: [JUMP] }), 100) }, 'Sin conversaciones': () => { open(); visit(seat('pi')) }, 'No funciona': () => { open({ taller: {} }, 'ok', { twist: { pi: { state: 'broken', problem: 'Su programa se ha cerrado sin decir por qué' } } }); visit(seat('pi')) } }],
-      [24, 'Panel', { 'Los que hay': () => { open(); openSettings('plugins') }, 'Añadir uno': () => { open({ taller: {} }, 'ok', { gone: new Set(['hermes', 'pi']) }); openSettings('plugins', '', 'store') }, 'Antes de encenderlo': () => { open(); showPlugin('lampara') }, 'Encendido': () => { open(); showPlugin('hermes') }, 'Ha cambiado': () => { open({ taller: {} }, 'ok', { twist: { hermes: { changed: true } } }); showPlugin('hermes') }, 'No funciona': () => { open({ taller: {} }, 'ok', { twist: { pi: { state: 'broken', problem: 'Su programa se ha cerrado sin decir por qué' } } }); showPlugin('pi') }, 'Mal hecho': () => { open({ taller: {} }, 'ok', { extras: [LAMP, BAD] }); showPlugin(BAD.id) } }],
+      [23, 'Agentes que añaden', { 'Hermes trabaja': () => { open({ taller: {}, hermes: {} }); look('hermes') }, 'Hermes te pregunta': () => { open({ taller: {}, hermes: {} }); look('hermes'); later(() => set('hermes', { status: 'waiting', waitingFor: 'input needed', asking: [{ question: '¿Qué incluyo en el resumen?', header: 'Resumen', options: [{ label: 'Toda la semana' }, { label: 'Solo lo pendiente' }] }] }), 100) }, 'Sin conversaciones': () => { open(); visit(seat('hermes')) }, 'No funciona': () => { open({ taller: {} }, 'ok', { twist: { hermes: { state: 'broken', problem: 'Su programa se ha cerrado sin decir por qué' } } }); visit(seat('hermes')) } }],
+      [24, 'Panel', { 'Los que hay': () => { open(); openSettings('plugins') }, 'Añadir uno': () => { open({ taller: {} }, 'ok', { gone: new Set(['hermes', 'notas']) }); openSettings('plugins', '', 'store') }, 'Antes de encenderlo': () => { open(); showPlugin('lampara') }, 'Encendido': () => { open(); showPlugin('hermes') }, 'Ha cambiado': () => { open({ taller: {} }, 'ok', { twist: { hermes: { changed: true } } }); showPlugin('hermes') }, 'No funciona': () => { open({ taller: {} }, 'ok', { twist: { hermes: { state: 'broken', problem: 'Su programa se ha cerrado sin decir por qué' } } }); showPlugin('hermes') }, 'Mal hecho': () => { open({ taller: {} }, 'ok', { extras: [LAMP, BAD] }); showPlugin(BAD.id) } }],
       [25, 'Apariencia', { 'Elegir': () => { open(); openSettings('look') }, 'Oscura': () => open({ taller: {} }, 'ok', { dressed: '' }), 'Clara': () => open({ taller: {}, juego: {}, codex: {} }, 'ok', { dressed: 'steerbar/clara' }), 'Clara · ChatGPT': () => { open({ taller: {}, juego: {}, codex: {} }, 'ok', { dressed: 'steerbar/clara' }); look('codex') }, ...Object.fromEntries(Object.keys(SAMPLE.skins).filter(id => !id.startsWith('steerbar/')).flatMap(id => ['taller', 'codex', 'hermes'].map(who => [SAMPLE.all.find(x => id.startsWith(x.id + '/')).skins.find(s => id.endsWith('/' + s.id)).name + ' · ' + APPS[seat(SESSION[who]().app)].name, () => { open({ taller: {}, juego: {}, codex: {}, hermes: {} }, 'ok', { dressed: id }); look(who) }]))) }],
     ],
     'Dónde está la tarjeta': [
